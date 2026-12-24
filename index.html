@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NAZHIFA</title>
+<meta name="theme-color" content="#3b0fa8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="NAZHIFA">
+<style>
+:root{--ungu:#3b0fa8;--teks:#1b1630;--redup:#5b5670;--garis:#ddd9e8;--latar:#f5f4f9}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{height:100dvh;display:flex;flex-direction:column;background:var(--latar);color:var(--teks);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:env(safe-area-inset-top)}
+button,select,a{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #12b5a5;outline-offset:2px}
+main{position:relative;flex:1;min-height:0}
+.layar{position:absolute;inset:0}
+
+#beranda{overflow-y:auto}
+.kepala{background:var(--ungu);color:#fff;padding:20px 20px 24px}
+.isi{max-width:920px;margin:0 auto}
+.merek{display:flex;align-items:center;gap:12px}
+.merek img{width:44px;height:44px;border-radius:11px;box-shadow:0 0 0 2px #ffffff40}
+.merek b{font-size:20px;letter-spacing:.04em;flex:1}
+#pasang{background:#fff;color:var(--ungu);border:0;border-radius:10px;height:44px;padding:0 16px;font-weight:700}
+.kepala h1{font-size:24px;line-height:1.25;margin:20px 0 0;text-wrap:balance}
+.badan{padding:20px}
+#kartu{display:grid;gap:12px;grid-template-columns:1fr}
+.kartu{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:#fff;border:1px solid var(--garis);border-radius:16px;padding:16px;min-height:104px}
+.kartu.khusus{min-height:0;margin-top:8px}
+@media (max-width:799px){nav .khusus{display:none}}
+.kartu:active{background:#eeebf7}
+.ikon{flex:none;width:60px;height:60px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--w)}
+.ikon svg{width:32px;height:32px}
+.kartu strong{display:block;font-size:19px;line-height:1.25}
+.kartu span span{display:block;color:var(--redup);font-size:15px;margin-top:3px}
+.kartu .masuk{color:var(--w);font-weight:600;font-size:14px}
+.setelan{margin-top:20px;display:grid;gap:12px}
+.baris{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.baris label{flex:1 1 200px}
+select{height:48px;border:1px solid #a9a3bd;border-radius:10px;background:#fff;padding:0 12px;flex:1 1 180px;max-width:100%}
+.tombol{height:48px;border-radius:10px;border:1px solid #a9a3bd;background:#fff;font-weight:600;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.utama{background:var(--ungu);border-color:var(--ungu);color:#fff}
+
+#wadah iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+#status{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:var(--latar)}
+#status p{margin:0;max-width:340px;font-size:17px}
+#aksi{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.putar{width:40px;height:40px;border-radius:50%;border:4px solid var(--garis);border-top-color:var(--ungu);animation:p 1s linear infinite}
+@keyframes p{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.putar{animation-duration:4s}}
+
+nav{flex:none;display:flex;background:#fff;border-top:1px solid var(--garis);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1 1 0;min-width:0;height:60px;border:0;background:none;color:var(--redup);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;white-space:nowrap}
+nav button:focus-visible{outline-offset:-3px}
+nav svg{width:24px;height:24px}
+nav button[aria-current]{color:var(--ungu);box-shadow:inset 0 3px var(--ungu)}
+
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 24px));max-height:88dvh;color:var(--teks)}
+dialog::backdrop{background:#1b163099}
+.bantu{padding:20px}
+.bantu h2{margin:0 0 8px;font-size:21px}
+details{border-bottom:1px solid var(--garis)}
+summary{padding:14px 0;font-weight:600;cursor:pointer}
+details p,details ol{margin:0 0 14px;color:#3d3853}
+details ol{padding-left:22px}
+.kaki{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.kaki>*{flex:1 1 160px}
+#toast{position:fixed;z-index:5;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--teks);color:#fff;padding:12px 16px;border-radius:12px;width:max-content;max-width:92vw}
+
+@media (min-width:800px){
+  body{flex-direction:row-reverse}
+  nav{flex-direction:column;width:104px;border-top:0;border-right:1px solid var(--garis);padding:12px 8px;gap:4px}
+  nav button{flex:none;height:72px;border-radius:12px;font-size:13px}
+  nav button:hover{background:var(--latar)}
+  nav button[aria-current]{background:#ece6fb;box-shadow:none}
+  nav #muat{margin-top:auto}
+  .kepala{padding:28px 32px 36px}
+  .kepala h1{font-size:30px}
+  .badan{padding:28px 32px}
+  #kartu{grid-template-columns:repeat(3,1fr);gap:16px}
+  .kartu{flex-direction:column;align-items:flex-start;padding:22px}
+  .kartu.khusus{grid-column:1/-1;flex-direction:row;align-items:center;margin-top:0}
+  .kartu:hover{border-color:var(--w)}
+  #toast{bottom:24px}
+}
+</style>
+</head>
+<body>
+<main>
+  <section id="beranda" class="layar">
+    <div class="kepala"><div class="isi">
+      <div class="merek"><img src="icon-192.png" alt=""><b>NAZHIFA</b><button id="pasang" hidden>Pasang aplikasi</button></div>
+      <h1>Mau mengerjakan apa hari ini?</h1>
+    </div></div>
+    <div class="badan"><div class="isi">
+      <div id="kartu"></div>
+      <div class="setelan">
+        <div class="baris"><label for="awal">Saat aplikasi dibuka, langsung tampilkan</label><select id="awal"></select></div>
+        <button class="tombol" id="bukaBantuan">Bantuan</button>
+      </div>
+    </div></div>
+  </section>
+  <section id="wadah" class="layar" hidden></section>
+  <section id="status" class="layar" role="status" hidden>
+    <div class="putar" id="putar"></div>
+    <p id="pesan"></p>
+    <div id="aksi" hidden>
+      <button class="tombol utama" id="coba">Coba lagi</button>
+      <a class="tombol" id="langsung" target="_blank" rel="noopener">Buka di browser</a>
+    </div>
+  </section>
+</main>
+<nav id="nav" aria-label="Menu utama"></nav>
+<div id="toast" role="status" hidden></div>
+
+<dialog id="bantuan" aria-labelledby="judulBantuan"><div class="bantu">
+  <h2 id="judulBantuan">Bantuan</h2>
+  <details><summary>Lupa username, password, atau PIN</summary><p>Hubungi admin. Tiap menu punya akun sendiri, jadi sebutkan menu mana yang tidak bisa dibuka.</p></details>
+  <details><summary>Layar kosong atau lama terbuka</summary><p>Periksa internet, lalu tekan <b>Muat ulang</b>. Simpan dulu pekerjaan Anda, karena input yang belum disimpan akan hilang.</p></details>
+  <details><summary>Internet terputus saat mengisi data</summary><p>Jangan tutup aplikasi. Tunggu sampai internet tersambung lagi, baru tekan simpan.</p></details>
+  <details><summary>Pindah menu, apakah isian hilang?</summary><p>Tidak, selama aplikasi tidak ditutup atau dimuat ulang.</p></details>
+  <details><summary>Memasang di HP atau komputer</summary><ol><li>Buka alamat aplikasi ini di Chrome (HP Android) atau Edge/Chrome (Windows).</li><li>Tekan <b>Pasang aplikasi</b> di Beranda.</li><li>Di iPhone, buka lewat Safari, tekan Bagikan, lalu <b>Tambah ke Layar Utama</b>.</li></ol></details>
+  <div class="kaki"><a class="tombol utama" id="wa" target="_blank" rel="noopener" hidden>Chat admin di WhatsApp</a><button class="tombol" id="tutupBantuan">Tutup</button></div>
+</div></dialog>
+
+<script>
+/* ===== PENGATURAN: cukup ubah bagian ini ===== */
+const WA_ADMIN = '';   // contoh: '6281234567890'. Kosong = tombol WhatsApp disembunyikan.
+const MENU = [
+  { id: 'penjahit', nama: 'Penjahit', ket: 'Absen, input hasil jahitan, dan cek produksi', login: 'Masuk dengan username dan password', warna: '#7a1fd1',
+    url: 'https://script.google.com/macros/s/AKfycbw-E2kg5Po5LupH1cYkNRkcAHYE7qeUxOhVo3FqEeNzCG_QaU97KNKVu4LnVB8ErH9HFg/exec',
+    ikon: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>' },
+  { id: 'keuangan', nama: 'Keuangan', ket: 'Pemasukan, pengeluaran, lembur, dan kasbon', login: 'Masuk dengan username dan PIN', warna: '#c0321f',
+    url: 'https://script.google.com/macros/s/AKfycbxRpBFHXN6Qm87r029q349bN2oK7Oy1h64LVEnEHvwIfTI3HkeDfYCRG4xy8YHSx-8p_Q/exec',
+    ikon: '<path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v3"/><path d="M3 6v12a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-3"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>' },
+  { id: 'stok', nama: 'Stok Barang', singkat: 'Stok', ket: 'Stok produk, barang masuk, dan barang keluar', login: 'Masuk dengan nama dan PIN petugas', warna: '#2a4bb5',
+    url: 'https://script.google.com/macros/s/AKfycbxNGgZnBrB9H2xfYflZ4S5lXRlg_2-VCzhtaoMcktDKeUDv7PqrRtcAfxN273qdyVNy/exec?v=admin',
+    ikon: '<path d="M21 8v8a2 2 0 0 1-1 1.7l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8a2 2 0 0 1 1-1.7l7-4a2 2 0 0 1 2 0l7 4A2 2 0 0 1 21 8z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>' },
+  { id: 'pusat', nama: 'Pusat Kendali', singkat: 'Pusat', khusus: true, ket: 'Rekap 3 aplikasi untuk Owner dan pantauan sistem untuk Developer', login: 'Khusus OWNER dan DEVELOPER', warna: '#1b1630',
+    url: 'https://script.google.com/macros/s/AKfycby3JSeMBTHVZ7BV0ervoEMZV6ed1-Xnn9WmFahXxa5BW0axQlpTCDcrNj0Kg3qsUJY/exec',
+    ikon: '<path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/>' }
+];
+/* ===== AKHIR PENGATURAN ===== */
+
+const $ = id => document.getElementById(id);
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const simpan = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const bingkai = {};   // id -> { el, siap, gagal, timer }
+let aktif = null;
+
+$('kartu').innerHTML = MENU.map(m => `<button class="kartu${m.khusus ? ' khusus' : ''}" data-buka="${m.id}" style="--w:${m.warna}"><span class="ikon">${svg(m.ikon)}</span><span><strong>${m.nama}</strong><span>${m.ket}</span><span class="masuk">${m.login}</span></span></button>`).join('');
+$('nav').innerHTML = `<button data-buka="">${svg('<path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>')}Beranda</button>`
+  + MENU.map(m => `<button data-buka="${m.id}"${m.khusus ? ' class="khusus"' : ''}>${svg(m.ikon)}${m.singkat || m.nama}</button>`).join('')
+  + `<button id="muat" hidden>${svg('<path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/>')}Muat ulang</button>`;
+$('awal').innerHTML = '<option value="">Beranda</option>' + MENU.map(m => `<option value="${m.id}">${m.nama}</option>`).join('');
+document.querySelectorAll('[data-buka]').forEach(b => b.onclick = () => buka(b.dataset.buka));
+
+// Tombol Kembali di Android membawa ke Beranda, tidak langsung menutup aplikasi.
+function buka(id) {
+  if (id === (aktif || '')) return;
+  if (!id && history.state?.dariBeranda) return history.back();
+  const st = { dariBeranda: !aktif || !!history.state?.dariBeranda };
+  history[aktif || !id ? 'replaceState' : 'pushState'](id ? st : null, '', id ? '#' + id : location.pathname);
+  tampilkan();
+}
+function tampilkan() {
+  const m = MENU.find(x => x.id === location.hash.slice(1));
+  aktif = m ? m.id : null;
+  $('beranda').hidden = !!m;
+  $('wadah').hidden = !m;
+  $('muat').hidden = !m;
+  document.title = m ? m.nama + ' - NAZHIFA' : 'NAZHIFA';
+  document.querySelectorAll('nav [data-buka]').forEach(b => b.dataset.buka === (aktif || '') ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  // Menu lain tetap hidup di belakang supaya isian tidak hilang saat berpindah.
+  for (const k in bingkai) if (bingkai[k].el) bingkai[k].el.hidden = k !== aktif;
+  if (m && (!bingkai[m.id] || (bingkai[m.id].gagal && !bingkai[m.id].el))) muat(m); else status();
+}
+function muat(m) {
+  const lama = bingkai[m.id];
+  if (lama) { clearTimeout(lama.timer); lama.el?.remove(); }
+  const b = bingkai[m.id] = { siap: false, gagal: '' };
+  if (!navigator.onLine) b.gagal = 'Tidak ada internet. Periksa Wi-Fi atau data seluler, lalu coba lagi.';
+  else {
+    b.el = document.createElement('iframe');
+    b.el.title = m.nama;
+    b.el.allow = 'camera; microphone; clipboard-read; clipboard-write; fullscreen';
+    b.el.src = m.url;
+    b.el.hidden = m.id !== aktif;
+    b.el.onload = () => { clearTimeout(b.timer); b.siap = true; b.gagal = ''; status(); };
+    b.timer = setTimeout(() => { b.gagal = `${m.nama} belum terbuka. Internet mungkin lambat.`; status(); }, 25000);
+    $('wadah').append(b.el);
+  }
+  status();
+}
+function status() {
+  const m = MENU.find(x => x.id === aktif), b = m && bingkai[m.id];
+  $('status').hidden = !b || b.siap;
+  if (!b || b.siap) return;
+  $('pesan').textContent = b.gagal || `Membuka ${m.nama}…`;
+  $('putar').hidden = !!b.gagal;
+  $('aksi').hidden = !b.gagal;
+  $('langsung').href = m.url;
+}
+const menuAktif = () => MENU.find(m => m.id === aktif);
+$('coba').onclick = () => muat(menuAktif());
+$('muat').onclick = () => {
+  if (!bingkai[aktif]?.siap || confirm('Muat ulang menu ini? Isian yang belum disimpan akan hilang.')) muat(menuAktif());
+};
+addEventListener('popstate', tampilkan);
+
+let timerToast;
+function toast(t) {
+  $('toast').textContent = t; $('toast').hidden = false;
+  clearTimeout(timerToast); timerToast = setTimeout(() => $('toast').hidden = true, 4000);
+}
+addEventListener('offline', () => toast('Internet terputus. Jangan simpan data dulu.'));
+addEventListener('online', () => { if (aktif && !bingkai[aktif].siap) muat(menuAktif()); else toast('Internet tersambung lagi.'); });
+
+$('bukaBantuan').onclick = () => $('bantuan').showModal();
+$('tutupBantuan').onclick = () => $('bantuan').close();
+if (WA_ADMIN) { $('wa').hidden = false; $('wa').href = 'https://wa.me/' + WA_ADMIN + '?text=' + encodeURIComponent('Halo admin, saya butuh bantuan di aplikasi NAZHIFA.'); }
+
+let promptPasang;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptPasang = e; $('pasang').hidden = false; });
+addEventListener('appinstalled', () => $('pasang').hidden = true);
+$('pasang').onclick = async () => { promptPasang.prompt(); await promptPasang.userChoice; $('pasang').hidden = true; };
+
+const awal = simpan.get('nazhifa-awal') || '';
+$('awal').value = MENU.some(m => m.id === awal) ? awal : '';
+$('awal').onchange = e => { simpan.set('nazhifa-awal', e.target.value); toast('Pilihan disimpan.'); };
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+tampilkan();
+if (!aktif && $('awal').value) buka($('awal').value);
+</script>
+</body>
+</html>
