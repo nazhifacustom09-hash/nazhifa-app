@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NAZHIFA</title>
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#17131a">
 <meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -27,11 +27,10 @@ main{position:relative;flex:1;min-height:0}
 
 #beranda{overflow-y:auto}
 .isi{max-width:980px;margin:0 auto}
-.merek{background:#fff;padding:12px 20px}
-.merek .isi{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
-.merek img{height:50px;width:auto;display:block}
-#pasang{background:var(--merah);color:#fff;border:0;border-radius:8px;height:44px;padding:0 16px;font-weight:600}
-.kepala{position:relative;overflow:hidden;background:var(--hitam);color:#fff;padding:26px 20px 58px}
+.merek{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin-bottom:22px}
+.merek img{height:56px;width:auto;display:block}
+#pasang{background:#fff;color:var(--teks);border:0;border-radius:8px;height:44px;padding:0 16px;font-weight:600}
+.kepala{position:relative;overflow:hidden;background:var(--hitam);color:#fff;padding:18px 20px 58px}
 .kepala::before,.kepala::after{content:"";position:absolute;background:#ed1c24}
 .kepala::before{right:0;top:0;width:min(46%,420px);height:100%;clip-path:polygon(100% 0,100% 100%,78% 100%,92% 12%,0 0)}
 .kepala::after{left:0;bottom:0;width:min(60%,520px);height:7px;clip-path:polygon(0 0,100% 100%,0 100%)}
@@ -93,8 +92,8 @@ details ol{padding-left:22px}
   nav button:hover{background:var(--latar)}
   nav button[aria-current]{background:#fdecec;box-shadow:none}
   nav #muat{margin-top:auto}
-  .merek{padding:14px 40px}.merek img{height:58px}
-  .kepala{padding:44px 40px 96px}
+  .merek{margin-bottom:34px}.merek img{height:76px}
+  .kepala{padding:28px 40px 96px}
   .kepala p{font-size:18px}
   .kepala h1{font-size:46px;max-width:none}
   .badan{padding:0 40px 32px;margin-top:-56px}
@@ -113,8 +112,8 @@ details ol{padding-left:22px}
 <body>
 <main>
   <section id="beranda" class="layar">
-    <div class="merek"><div class="isi"><img src="logo.png" width="71" height="50" alt="Nazhifa Printing"><button id="pasang" hidden>Pasang aplikasi</button></div></div>
     <div class="kepala"><div class="isi">
+      <div class="merek"><img src="logo-gelap.png" width="79" height="56" alt="Nazhifa Printing"><button id="pasang" hidden>Pasang aplikasi</button></div>
       <p id="sapa"></p>
       <h1>Mau mengerjakan apa hari ini?</h1>
     </div></div>

@@ -1,6 +1,6 @@
 // Hanya menyimpan kerangka aplikasi. Data Apps Script selalu diambil langsung dari server.
-const CACHE = 'nazhifa-v4';
-const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'logo.png', 'judul.woff2', 'teks.woff2', 'teks-tebal.woff2'];
+const CACHE = 'nazhifa-v5';
+const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'logo.png', 'logo-gelap.png', 'judul.woff2', 'teks.woff2', 'teks-tebal.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
