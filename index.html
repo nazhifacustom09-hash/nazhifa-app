@@ -4,18 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NAZHIFA</title>
-<meta name="theme-color" content="#3b0fa8">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="NAZHIFA">
 <style>
-:root{--ungu:#3b0fa8;--teks:#1b1630;--redup:#5b5670;--garis:#ddd9e8;--latar:#f5f4f9}
+@font-face{font-family:Judul;src:url(judul.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Teks;src:url(teks.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Teks;src:url(teks-tebal.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{--merah:#d5141c;--hitam:#17131a;--teks:#1d181b;--redup:#635b60;--garis:#e4dfdd;--latar:#f7f5f4}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
-body{height:100dvh;display:flex;flex-direction:column;background:var(--latar);color:var(--teks);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:env(safe-area-inset-top)}
+body{height:100dvh;display:flex;flex-direction:column;background:var(--latar);color:var(--teks);font:17px/1.4 Teks,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:env(safe-area-inset-top)}
 button,select,a{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #12b5a5;outline-offset:2px}
@@ -23,52 +26,61 @@ main{position:relative;flex:1;min-height:0}
 .layar{position:absolute;inset:0}
 
 #beranda{overflow-y:auto}
-.kepala{background:var(--ungu);color:#fff;padding:20px 20px 24px}
-.isi{max-width:920px;margin:0 auto}
-.merek{display:flex;align-items:center;gap:12px}
-.merek img{width:44px;height:44px;border-radius:11px;box-shadow:0 0 0 2px #ffffff40}
-.merek b{font-size:20px;letter-spacing:.04em;flex:1}
-#pasang{background:#fff;color:var(--ungu);border:0;border-radius:10px;height:44px;padding:0 16px;font-weight:700}
-.kepala h1{font-size:24px;line-height:1.25;margin:20px 0 0;text-wrap:balance}
-.badan{padding:20px}
+.isi{max-width:980px;margin:0 auto}
+.merek{background:#fff;padding:12px 20px}
+.merek .isi{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
+.merek img{height:50px;width:auto;display:block}
+#pasang{background:var(--merah);color:#fff;border:0;border-radius:8px;height:44px;padding:0 16px;font-weight:600}
+.kepala{position:relative;overflow:hidden;background:var(--hitam);color:#fff;padding:26px 20px 58px}
+.kepala::before,.kepala::after{content:"";position:absolute;background:#ed1c24}
+.kepala::before{right:0;top:0;width:min(46%,420px);height:100%;clip-path:polygon(100% 0,100% 100%,78% 100%,92% 12%,0 0)}
+.kepala::after{left:0;bottom:0;width:min(60%,520px);height:7px;clip-path:polygon(0 0,100% 100%,0 100%)}
+.kepala .isi{position:relative;z-index:1}
+.kepala p{margin:0;color:#d9d2d5;font-size:16px}
+.kepala h1{font:700 32px/1.1 Judul,Teks,sans-serif;margin:6px 0 0;max-width:11em;text-wrap:balance}
+.badan{padding:0 20px 24px;margin-top:-34px;position:relative;z-index:2}
 #kartu{display:grid;gap:12px;grid-template-columns:1fr}
-.kartu{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:#fff;border:1px solid var(--garis);border-radius:16px;padding:16px;min-height:104px}
-.kartu.khusus{min-height:0;margin-top:8px}
+.kartu{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:#fff;border:1px solid var(--garis);border-radius:12px;padding:16px;box-shadow:0 1px 2px #17131a14,0 6px 18px #17131a0f;transition:border-color .15s,transform .15s}
+.kartu:active{transform:scale(.985)}
+.kartu.khusus{background:var(--hitam);border-color:var(--hitam);color:#fff;margin-top:6px}
 @media (max-width:799px){nav .khusus{display:none}}
-.kartu:active{background:#eeebf7}
-.ikon{flex:none;width:60px;height:60px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--w)}
-.ikon svg{width:32px;height:32px}
-.kartu strong{display:block;font-size:19px;line-height:1.25}
-.kartu span span{display:block;color:var(--redup);font-size:15px;margin-top:3px}
-.kartu .masuk{color:var(--w);font-weight:600;font-size:14px}
+.ikon{flex:none;width:58px;height:54px;display:grid;place-items:center;color:#fff;background:var(--w);clip-path:polygon(9% 10%,100% 0,91% 90%,0 100%)}
+.ikon svg{width:28px;height:28px}
+.kartu>span:nth-child(2){flex:1;min-width:0}
+.kartu strong{display:block;font:700 22px/1.15 Judul,Teks,sans-serif}
+.kartu span span{display:block;color:var(--redup);font-size:16px;margin-top:3px}
+.kartu .masuk{font-size:14px;margin-top:6px}
+.kartu.khusus span span{color:#cfc7cb}
+.panah{flex:none;color:#a39a9f}.panah svg{width:22px;height:22px;display:block}
 .setelan{margin-top:20px;display:grid;gap:12px}
 .baris{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .baris label{flex:1 1 200px}
-select{height:48px;border:1px solid #a9a3bd;border-radius:10px;background:#fff;padding:0 12px;flex:1 1 180px;max-width:100%}
-.tombol{height:48px;border-radius:10px;border:1px solid #a9a3bd;background:#fff;font-weight:600;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-.utama{background:var(--ungu);border-color:var(--ungu);color:#fff}
+select{height:48px;border:1px solid #aaa1a5;border-radius:10px;background:#fff;padding:0 12px;flex:1 1 180px;max-width:100%}
+.tombol{height:48px;border-radius:10px;border:1px solid #aaa1a5;background:#fff;font-weight:600;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.utama{background:var(--merah);border-color:var(--merah);color:#fff}
 
 #wadah iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 #status{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:var(--latar)}
 #status p{margin:0;max-width:340px;font-size:17px}
 #aksi{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.putar{width:40px;height:40px;border-radius:50%;border:4px solid var(--garis);border-top-color:var(--ungu);animation:p 1s linear infinite}
+#status .logo{width:150px;height:auto}
+.putar{width:36px;height:36px;border-radius:50%;border:4px solid var(--garis);border-top-color:var(--merah);animation:p 1s linear infinite}
 @keyframes p{to{transform:rotate(1turn)}}
-@media (prefers-reduced-motion:reduce){.putar{animation-duration:4s}}
+@media (prefers-reduced-motion:reduce){.kartu{transition:none}.putar{animation-duration:4s}}
 
 nav{flex:none;display:flex;background:#fff;border-top:1px solid var(--garis);padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1 1 0;min-width:0;height:60px;border:0;background:none;color:var(--redup);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;white-space:nowrap}
 nav button:focus-visible{outline-offset:-3px}
 nav svg{width:24px;height:24px}
-nav button[aria-current]{color:var(--ungu);box-shadow:inset 0 3px var(--ungu)}
+nav button[aria-current]{color:var(--merah);box-shadow:inset 0 3px var(--merah)}
 
 dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 24px));max-height:88dvh;color:var(--teks)}
-dialog::backdrop{background:#1b163099}
+dialog::backdrop{background:#17131a99}
 .bantu{padding:20px}
-.bantu h2{margin:0 0 8px;font-size:21px}
+.bantu h2{margin:0 0 8px;font:700 26px/1.2 Judul,Teks,sans-serif}
 details{border-bottom:1px solid var(--garis)}
 summary{padding:14px 0;font-weight:600;cursor:pointer}
-details p,details ol{margin:0 0 14px;color:#3d3853}
+details p,details ol{margin:0 0 14px;color:#443c40}
 details ol{padding-left:22px}
 .kaki{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .kaki>*{flex:1 1 160px}
@@ -79,15 +91,21 @@ details ol{padding-left:22px}
   nav{flex-direction:column;width:104px;border-top:0;border-right:1px solid var(--garis);padding:12px 8px;gap:4px}
   nav button{flex:none;height:72px;border-radius:12px;font-size:13px}
   nav button:hover{background:var(--latar)}
-  nav button[aria-current]{background:#ece6fb;box-shadow:none}
+  nav button[aria-current]{background:#fdecec;box-shadow:none}
   nav #muat{margin-top:auto}
-  .kepala{padding:28px 32px 36px}
-  .kepala h1{font-size:30px}
-  .badan{padding:28px 32px}
-  #kartu{grid-template-columns:repeat(3,1fr);gap:16px}
-  .kartu{flex-direction:column;align-items:flex-start;padding:22px}
-  .kartu.khusus{grid-column:1/-1;flex-direction:row;align-items:center;margin-top:0}
-  .kartu:hover{border-color:var(--w)}
+  .merek{padding:14px 40px}.merek img{height:58px}
+  .kepala{padding:44px 40px 96px}
+  .kepala p{font-size:18px}
+  .kepala h1{font-size:46px;max-width:none}
+  .badan{padding:0 40px 32px;margin-top:-56px}
+  #kartu{grid-template-columns:repeat(3,1fr);gap:18px}
+  .kartu{flex-direction:column;align-items:flex-start;padding:24px;position:relative}
+  .kartu strong{font-size:26px}
+  .kartu .panah{position:absolute;right:20px;top:24px}
+  .kartu:hover{border-color:var(--w);transform:translateY(-2px)}
+  .kartu.khusus{grid-column:1/-1;flex-direction:row;align-items:center;margin-top:0;padding:20px 24px}
+  .kartu.khusus .panah{position:static}
+  .setelan{grid-template-columns:1fr auto;align-items:center}
   #toast{bottom:24px}
 }
 </style>
@@ -95,8 +113,9 @@ details ol{padding-left:22px}
 <body>
 <main>
   <section id="beranda" class="layar">
+    <div class="merek"><div class="isi"><img src="logo.png" width="71" height="50" alt="Nazhifa Printing"><button id="pasang" hidden>Pasang aplikasi</button></div></div>
     <div class="kepala"><div class="isi">
-      <div class="merek"><img src="icon-192.png" alt=""><b>NAZHIFA</b><button id="pasang" hidden>Pasang aplikasi</button></div>
+      <p id="sapa"></p>
       <h1>Mau mengerjakan apa hari ini?</h1>
     </div></div>
     <div class="badan"><div class="isi">
@@ -109,6 +128,7 @@ details ol{padding-left:22px}
   </section>
   <section id="wadah" class="layar" hidden></section>
   <section id="status" class="layar" role="status" hidden>
+    <img class="logo" src="logo.png" alt="">
     <div class="putar" id="putar"></div>
     <p id="pesan"></p>
     <div id="aksi" hidden>
@@ -134,16 +154,16 @@ details ol{padding-left:22px}
 /* ===== PENGATURAN: cukup ubah bagian ini ===== */
 const WA_ADMIN = '';   // contoh: '6281234567890'. Kosong = tombol WhatsApp disembunyikan.
 const MENU = [
-  { id: 'penjahit', nama: 'Penjahit', ket: 'Absen, input hasil jahitan, dan cek produksi', login: 'Masuk dengan username dan password', warna: '#7a1fd1',
+  { id: 'penjahit', nama: 'Penjahit', ket: 'Absen, input hasil jahitan, dan cek produksi', login: 'Masuk dengan username dan password', warna: '#c8131b',
     url: 'https://script.google.com/macros/s/AKfycbw-E2kg5Po5LupH1cYkNRkcAHYE7qeUxOhVo3FqEeNzCG_QaU97KNKVu4LnVB8ErH9HFg/exec',
     ikon: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>' },
-  { id: 'keuangan', nama: 'Administrasi', singkat: 'Admin', ket: 'Lembur, kasbon, absensi, dan kas', login: 'Masuk dengan username dan PIN', warna: '#c0321f',
+  { id: 'keuangan', nama: 'Administrasi', singkat: 'Admin', ket: 'Lembur, kasbon, absensi, dan kas', login: 'Masuk dengan username dan PIN', warna: '#1f3a5f',
     url: 'https://script.google.com/macros/s/AKfycbxRpBFHXN6Qm87r029q349bN2oK7Oy1h64LVEnEHvwIfTI3HkeDfYCRG4xy8YHSx-8p_Q/exec',
     ikon: '<path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v3"/><path d="M3 6v12a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-3"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>' },
-  { id: 'stok', nama: 'Stok Barang', singkat: 'Stok', ket: 'Stok produk, barang masuk, dan barang keluar', login: 'Masuk dengan nama dan PIN petugas', warna: '#2a4bb5',
+  { id: 'stok', nama: 'Stok Barang', singkat: 'Stok', ket: 'Stok produk, barang masuk, dan barang keluar', login: 'Masuk dengan nama dan PIN petugas', warna: '#1d6b57',
     url: 'https://script.google.com/macros/s/AKfycbxNGgZnBrB9H2xfYflZ4S5lXRlg_2-VCzhtaoMcktDKeUDv7PqrRtcAfxN273qdyVNy/exec?v=admin',
     ikon: '<path d="M21 8v8a2 2 0 0 1-1 1.7l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8a2 2 0 0 1 1-1.7l7-4a2 2 0 0 1 2 0l7 4A2 2 0 0 1 21 8z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>' },
-  { id: 'pusat', nama: 'Pusat Kendali', singkat: 'Pusat', khusus: true, ket: 'Rekap 3 aplikasi untuk Owner dan pantauan sistem untuk Developer', login: 'Khusus OWNER dan DEVELOPER', warna: '#1b1630',
+  { id: 'pusat', nama: 'Pusat Kendali', singkat: 'Pusat', khusus: true, ket: 'Rekap 3 aplikasi untuk Owner dan pantauan sistem untuk Developer', login: 'Khusus OWNER dan DEVELOPER', warna: '#ed1c24',
     url: 'https://script.google.com/macros/s/AKfycby3JSeMBTHVZ7BV0ervoEMZV6ed1-Xnn9WmFahXxa5BW0axQlpTCDcrNj0Kg3qsUJY/exec',
     ikon: '<path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/>' }
 ];
@@ -155,7 +175,7 @@ const simpan = { get(k) { try { return localStorage.getItem(k); } catch { return
 const bingkai = {};   // id -> { el, siap, gagal, timer }
 let aktif = null;
 
-$('kartu').innerHTML = MENU.map(m => `<button class="kartu${m.khusus ? ' khusus' : ''}" data-buka="${m.id}" style="--w:${m.warna}"><span class="ikon">${svg(m.ikon)}</span><span><strong>${m.nama}</strong><span>${m.ket}</span><span class="masuk">${m.login}</span></span></button>`).join('');
+$('kartu').innerHTML = MENU.map(m => `<button class="kartu${m.khusus ? ' khusus' : ''}" data-buka="${m.id}" style="--w:${m.warna}"><span class="ikon">${svg(m.ikon)}</span><span><strong>${m.nama}</strong><span>${m.ket}</span><span class="masuk">${m.login}</span></span><span class="panah">${svg('<path d="m9 5 7 7-7 7"/>')}</span></button>`).join('');
 $('nav').innerHTML = `<button data-buka="">${svg('<path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>')}Beranda</button>`
   + MENU.map(m => `<button data-buka="${m.id}"${m.khusus ? ' class="khusus"' : ''}>${svg(m.ikon)}${m.singkat || m.nama}</button>`).join('')
   + `<button id="muat" hidden>${svg('<path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/>')}Muat ulang</button>`;
@@ -208,6 +228,12 @@ function status() {
   $('aksi').hidden = !b.gagal;
   $('langsung').href = m.url;
 }
+function sapa() {
+  const d = new Date(), j = d.getHours();
+  $('sapa').textContent = 'Selamat ' + (j < 4 ? 'malam' : j < 11 ? 'pagi' : j < 15 ? 'siang' : j < 18 ? 'sore' : 'malam') + ', ' + d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+sapa();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) sapa(); });
 const menuAktif = () => MENU.find(m => m.id === aktif);
 $('coba').onclick = () => muat(menuAktif());
 $('muat').onclick = () => {
