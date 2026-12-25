@@ -2,7 +2,7 @@
   "id": "./",
   "name": "NAZHIFA",
   "short_name": "NAZHIFA",
-  "description": "Aplikasi kerja PT. NAZHIFA: penjahit, keuangan, stok barang, dan pusat kendali",
+  "description": "Aplikasi kerja PT. NAZHIFA: penjahit, administrasi, stok barang, dan pusat kendali",
   "lang": "id",
   "start_url": "./",
   "scope": "./",
@@ -35,7 +35,7 @@
       "url": "./#penjahit"
     },
     {
-      "name": "Keuangan",
+      "name": "Administrasi",
       "url": "./#keuangan"
     },
     {

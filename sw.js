@@ -1,5 +1,5 @@
 // Hanya menyimpan kerangka aplikasi. Data Apps Script selalu diambil langsung dari server.
-const CACHE = 'nazhifa-v2';
+const CACHE = 'nazhifa-v3';
 const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
